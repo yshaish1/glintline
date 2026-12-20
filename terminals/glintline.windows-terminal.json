@@ -1,0 +1,23 @@
+{
+  "name": "Glintline",
+  "background": "#1b1c23",
+  "foreground": "#e4e4e7",
+  "cursorColor": "#a78bfa",
+  "selectionBackground": "#3a3550",
+  "black": "#2a2b33",
+  "red": "#e5604f",
+  "green": "#6fcf73",
+  "yellow": "#e5c07b",
+  "blue": "#6aa9f4",
+  "purple": "#a78bfa",
+  "cyan": "#5fc4c9",
+  "white": "#c8c9d0",
+  "brightBlack": "#5c5e6b",
+  "brightRed": "#f07a6a",
+  "brightGreen": "#8ade8d",
+  "brightYellow": "#f0d095",
+  "brightBlue": "#8cbcf8",
+  "brightPurple": "#bfa8fc",
+  "brightCyan": "#7fd6da",
+  "brightWhite": "#f4f4f6"
+}

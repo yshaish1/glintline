@@ -1,0 +1,29 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install zsh
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq zsh
+      - name: Syntax
+        run: for f in glintline.zsh-theme glintline.plugin.zsh install.sh; do zsh -n "$f"; done
+      - name: Prompt renders in every state
+        run: python3 scripts/render-svg.py
+      - name: Terminal schemes match palette.json
+        run: python3 scripts/gen-terminals.py && git diff --exit-code terminals
+      - name: Installer, plain zsh
+        run: |
+          export HOME=$(mktemp -d) ZSH= ZSH_CUSTOM=
+          echo 'eval "$(starship init zsh)"' > $HOME/.zshrc
+          zsh ./install.sh --no-terminal
+          grep -q '^#glintline-off# eval' $HOME/.zshrc
+          zsh -i -c 'typeset -f _glint_precmd >/dev/null'
+          zsh ./install.sh --uninstall
+          grep -q '^eval' $HOME/.zshrc

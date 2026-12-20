@@ -1,0 +1,23 @@
+# Glintline - https://github.com/yshaish1/glintline (generated from palette.json)
+palette = 0=#2a2b33
+palette = 1=#e5604f
+palette = 2=#6fcf73
+palette = 3=#e5c07b
+palette = 4=#6aa9f4
+palette = 5=#a78bfa
+palette = 6=#5fc4c9
+palette = 7=#c8c9d0
+palette = 8=#5c5e6b
+palette = 9=#f07a6a
+palette = 10=#8ade8d
+palette = 11=#f0d095
+palette = 12=#8cbcf8
+palette = 13=#bfa8fc
+palette = 14=#7fd6da
+palette = 15=#f4f4f6
+background = #1b1c23
+foreground = #e4e4e7
+cursor-color = #a78bfa
+cursor-text = #1b1c23
+selection-background = #3a3550
+selection-foreground = #f4f4f6

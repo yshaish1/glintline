@@ -19,7 +19,9 @@ for arg; do
       local last=( $rc.glintline-backup-*(N.om[1]) )
       (( $#last )) || { warn "No backup of $rc found."; exit 1 }
       cp $last $rc
-      rm -f ${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}/themes/glintline.zsh-theme
+      local link=${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}/themes/glintline.zsh-theme
+      # Only remove the link if the restored .zshrc no longer uses glintline.
+      [[ -L $link ]] && ! grep -q 'glintline' $rc && rm -f $link
       say "Restored $last. Open a new tab to see your old prompt."
       exit ;;
     -h|--help) sed -n '2,5p' ${0:A}; exit ;;
